@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Auxílio FF - Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#05060a;
+  --card:#0b0f1a;
+  --roxo:#a855f7;
+  --azul:#6366f1;
+  --txt:#e5e7eb;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(600px 300px at 0% 0%, #4c1d95 0%, transparent 40%),
+    radial-gradient(600px 300px at 100% 100%, #1e1b4b 0%, transparent 40%),
+    var(--bg);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:var(--txt);
+  overflow:hidden;
+}
+
+/* PARTÍCULAS */
+body::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    repeating-radial-gradient(circle at 20% 30%, #ffffff22 0 1px, transparent 2px 40px),
+    repeating-radial-gradient(circle at 80% 70%, #ffffff22 0 1px, transparent 2px 50px);
+  animation: float 20s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(0)}
+  to{transform:translateY(-100px)}
+}
+
+/* CARD */
+.login-card{
+  position:relative;
+  width:340px;
+  background:linear-gradient(180deg,#0b0f1a,#05060a);
+  border-radius:18px;
+  padding:25px;
+  box-shadow:
+    0 0 25px #7c3aed55,
+    inset 0 0 20px #7c3aed22;
+  z-index:2;
+}
+
+/* BORDA GLOW */
+.login-card::before{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:20px;
+  background:linear-gradient(90deg,var(--roxo),var(--azul),var(--roxo));
+  filter:blur(15px);
+  opacity:.6;
+  z-index:-1;
+}
+
+/* BANNER */
+.banner{
+  height:110px;
+  border-radius:12px;
+  background:
+    linear-gradient(135deg,#7c3aed,#2563eb);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin-bottom:15px;
+  box-shadow:0 0 25px #6366f155;
+}
+
+.banner h1{
+  font-size:22px;
+  text-shadow:0 0 10px #fff;
+}
+
+/* INPUTS */
+input{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border-radius:8px;
+  border:none;
+  outline:none;
+  background:#020617;
+  color:#fff;
+  box-shadow:inset 0 0 10px #000;
+}
+
+/* BOTÃO */
+button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:linear-gradient(135deg,var(--roxo),var(--azul));
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 0 15px #7c3aedaa;
+  transition:.3s;
+}
+
+button:hover{
+  transform:scale(1.05);
+  box-shadow:0 0 25px #7c3aed;
+}
+
+#msg{
+  text-align:center;
+  margin-top:10px;
+  font-size:14px;
+}
+
+/* SITE */
+#site{
+  display:none;
+  text-align:center;
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-card" id="login">
+  <div class="banner">
+    <h1>🔥 AUXÍLIO FF</h1>
+  </div>
+
+  <input id="user" placeholder="Usuário">
+  <input id="pass" type="password" placeholder="Senha">
+
+  <button onclick="login()">ENTRAR</button>
+  <p id="msg"></p>
+</div>
+
+<!-- SITE -->
+<div id="site">
+  <h1>🚀 Auxílio Liberado</h1>
+</div>
+
+<script>
+function login(){
+  let u = user.value;
+  let p = pass.value;
+
+  let su = localStorage.getItem("loginUser");
+  let sp = localStorage.getItem("loginPass");
+
+  if(u === su && p === sp){
+    localStorage.setItem("logado","sim");
+    document.getElementById("login").style.display="none";
+    document.getElementById("site").style.display="block";
+  }else{
+    msg.innerText="❌ Usuário ou senha inválidos";
+  }
+}
+
+if(localStorage.getItem("logado")==="sim"){
+  document.getElementById("login").style.display="none";
+  document.getElementById("site").style.display="block";
+}
+</script>
+
+</body>
+</html>
